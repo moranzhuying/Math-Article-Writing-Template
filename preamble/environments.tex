@@ -1,0 +1,209 @@
+% environments.tex — 定理、证明与环境（原模块 IV）
+% 由 main.tex 在 \makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+
+% ================================================================
+% [模块 IV] 定理与证明环境 (tcolorbox)
+% ================================================================
+\RequirePackage[most]{tcolorbox}     % tcolorbox 全功能加载
+
+% -------- 4.1 旧环境清理 --------
+% 将可能与 tcolorbox 重名的环境先重置，避免与已有宏包定义冲突。
+\let\comment\relax
+\let\endcomment\relax
+\let\problem\relax
+\let\answer\relax
+\let\hint\relax
+\let\endhint\relax
+\let\sketch\relax
+\let\proof\relax
+\let\endproof\relax
+\let\algorithm\relax
+\let\endalgorithm\relax
+\let\code\relax
+\let\endcode\relax
+\let\convention\relax
+\let\endconvention\relax
+\let\alarm\relax
+\let\endalarm\relax
+
+% -------- 4.2 颜色体系 --------
+% 高区分度学术配色：每种环境一个主色，用于标题与顶边线；
+% 盒子背景使用对应颜色的浅色混合（如 mainblue!6!white）。
+\definecolor{mainblue}{RGB}{25, 95, 170}       % 蓝：定义
+\definecolor{mainindigo}{RGB}{65, 75, 160}     % 靛蓝：公理/元定理
+\definecolor{mainteal}{RGB}{0, 125, 140}       % 青：假设/问题
+\definecolor{mainred}{RGB}{180, 45, 55}        % 红：定理/警告
+\definecolor{mainorange}{RGB}{210, 100, 25}    % 橙：引理/算法
+\definecolor{mainpurple}{RGB}{115, 70, 155}    % 紫：命题/分析
+\definecolor{maingreen}{RGB}{40, 125, 75}      % 绿：推论/例
+\definecolor{mainbrown}{RGB}{145, 90, 45}      % 茶：准则/约定
+\definecolor{mainyellow}{RGB}{195, 135, 0}     % 黄：提示/注意
+\definecolor{mainmagenta}{RGB}{190, 55, 95}    % 品红：习题
+\definecolor{maingray}{RGB}{80, 80, 80}        % 灰：注记/代码
+\definecolor{lightgray}{RGB}{245, 245, 245}    % 浅灰背景
+\definecolor{mainproof}{RGB}{80, 98, 122}      % 石板蓝灰：证明（与注记的纯灰区分）
+
+% -------- 4.3 统一计数器 --------
+% 所有定理环境共用 mathcount 计数器，按 section 编号（如 1.1、1.2、...）。
+\newcounter{mathcount}[section]
+\renewcommand{\themathcount}{\thesection.\arabic{mathcount}}
+
+% 习题环境使用独立计数器 exercisecount，同样按 section 编号（如 2.1、2.2、...），
+% 与定理环境（mathcount）互不干扰。
+\newcounter{exercisecount}[section]
+\renewcommand{\theexercisecount}{\thesection.\arabic{exercisecount}}
+
+% -------- 4.4 基础样式 base_thmstyle --------
+% 所有 tcolorbox 环境的公共视觉样式：无框、可跨页、标题黑体无衬线等。
+\tcbset{
+	base_thmstyle/.style={
+		enhanced, breakable, sharp corners, boxrule=0pt, frame hidden,
+		attach title to upper={\par\nopagebreak\smallskip},
+		fonttitle=\bfseries\sffamily,
+		description font=\bfseries\sffamily,
+		separator sign={},
+		label separator={},
+		description delimiters={}{},
+		left=2pt, right=2pt, top=8pt, bottom=5pt,
+		before skip=1.5em, after skip=1.5em,
+	},
+	accent north/.style={borderline north={1.8pt}{0pt}{#1}},
+	accent west/.style={borderline west={1.8pt}{0pt}{#1}}
+}
+
+% -------- 4.5 编号定理环境 (newtcbtheorem) --------
+% 用法：\begin{环境名}{标题}{label} ... \end{环境名}
+% 编号共用 mathcount，可用 \autoref / \cref 引用（label 参数）。
+
+% -- 4.5.1 基础陈述：蓝、靛蓝、青 --
+\newtcbtheorem[use counter=mathcount, number within=section]{definition}{定义}{
+base_thmstyle, label type=definition, colback=mainblue!6!white, accent north=mainblue, coltitle=mainblue }{}
+\newtcbtheorem[use counter from=definition]{axiom}{公理}{
+base_thmstyle, label type=axiom, colback=mainindigo!7!white, accent north=mainindigo, coltitle=mainindigo }{}
+\newtcbtheorem[use counter from=definition]{hypothesis}{假设}{
+base_thmstyle, label type=hypothesis, colback=mainteal!7!white, accent north=mainteal, coltitle=mainteal }{}
+
+% -- 4.5.2 推演结果：每类独立主色，便于快速辨认 --
+\newtcbtheorem[use counter from=definition]{theorem}{定理}{
+base_thmstyle, label type=theorem, colback=mainred!6!white, accent north=mainred, coltitle=mainred }{}
+\newtcbtheorem[use counter from=definition]{lemma}{引理}{
+base_thmstyle, label type=lemma, colback=mainorange!8!white, accent north=mainorange, coltitle=mainorange }{}
+\newtcbtheorem[use counter from=definition]{proposition}{命题}{
+base_thmstyle, label type=proposition, colback=mainpurple!7!white, accent north=mainpurple, coltitle=mainpurple }{}
+\newtcbtheorem[use counter from=definition]{corollary}{推论}{
+base_thmstyle, label type=corollary, colback=maingreen!7!white, accent north=maingreen, coltitle=maingreen }{}
+\newtcbtheorem[use counter from=definition]{metatheorem}{元定理}{
+	base_thmstyle, label type=metatheorem, colback=mainindigo!7!white, accent north=mainindigo, coltitle=mainindigo }{}
+\newtcbtheorem[use counter from=definition]{criteria}{准则}{
+base_thmstyle, label type=criteria, colback=mainbrown!8!white, accent north=mainbrown, coltitle=mainbrown }{}
+
+% -- 4.5.3 补充说明：问题、例、注记 --
+\newtcbtheorem[use counter from=definition]{problem}{问题}{
+base_thmstyle, label type=problem, colback=mainyellow!8!white, accent north=mainyellow, coltitle=mainbrown }{}
+\newtcbtheorem[use counter from=definition]{example}{例}{
+base_thmstyle, label type=example, colback=maingreen!6!white, accent north=maingreen, coltitle=maingreen }{}
+\newtcbtheorem[use counter from=definition]{remark}{注记}{
+base_thmstyle, label type=remark, colback=maingray!6!white, accent north=maingray, coltitle=maingray }{}
+
+% -- 4.5.4 习题：独立编号（exercisecount），品红醒目配色 --
+% 习题环境，编号独立于定理环境（习题 2.1、2.2、...），
+% 品红配色使其在正文中一目了然；解答见 4.6.3 solution 环境。
+\newtcbtheorem[use counter=exercisecount, number within=section]{exercise}{习题}{
+base_thmstyle, label type=exercise, colback=mainmagenta!8!white, accent north=mainmagenta, coltitle=mainmagenta }{}
+
+% -- 4.5.5 其他：算法、约定、警示（均与定理环境共用编号） --
+\newtcbtheorem[use counter from=definition]{algorithm}{算法}{
+base_thmstyle, label type=algorithm, colback=mainorange!8!white, accent north=mainorange, coltitle=mainorange }{}
+\newtcbtheorem[use counter from=definition]{convention}{约定}{
+base_thmstyle, label type=convention, colback=mainbrown!8!white, accent north=mainbrown, coltitle=mainbrown }{}
+\newtcbtheorem[use counter from=definition]{alarm}{警示}{
+base_thmstyle, label type=alarm, colback=mainyellow!16!white, accent north=mainred, coltitle=mainred }{}
+
+% -- 4.5.6 互文补充：评注、回顾、记号（与定理环境共用编号） --
+\newtcbtheorem[use counter from=definition]{comment}{评注}{
+base_thmstyle, label type=comment, colback=mainindigo!4!white, accent north=mainindigo!55, coltitle=mainindigo }{}
+\newtcbtheorem[use counter from=definition]{recall}{回顾}{
+base_thmstyle, label type=recall, colback=mainteal!4!white, accent north=mainteal!55, coltitle=mainteal }{}
+\newtcbtheorem[use counter from=definition]{notation}{记号}{
+base_thmstyle, label type=notation, colback=mainbrown!4!white, accent north=mainbrown!55, coltitle=mainbrown }{}
+
+% -------- 4.6 证明 / 回答 / 提示 / 代码环境 --------
+
+% -- 4.6.1 证明：石板蓝灰底纹（已移除证毕符号）--
+% ⚠️ 早先用 maingray!6 作底纹，与「注记」的灰底完全同色（实测都是 244,244,244），
+%    两者上下相邻时分不清，故改为 mainproof!14（石板蓝灰 80/98/122）：
+%    比注记深 13 级、色相偏冷，一眼认得出「这是证明」；同时它几乎无彩，
+%    不与十六类彩色定理盒子的色相打架（换色时先比过注记的灰与定义的蓝）。
+% ⚠️ 证毕符号（∎）已按需求移除，原先由 after upper 自动追加。
+%    要恢复，把 after upper={\hfill$\square$} 加回盒子里即可。
+% ⚠️ \qedhere 保留为空宏：旧稿若在末公式里写了 \qedhere 不至于报错，只是不再排符号。
+%    不能直接还给 amsmath 的原版 —— 它放进 \[...\] 会报「Display math should end with $$」。
+\renewcommand{\qedhere}{}
+\newtcolorbox{proof}{
+	base_thmstyle,
+	title={证明},
+	coltitle=maingray,
+	accent north=mainproof!85,
+	colback=mainproof!14!white
+}
+
+% -- 4.6.2 回答：青色底纹 + 青色顶线（与证明的灰底区分）--
+% 回答应「问题」而来，用青（mainteal）系；与证明的灰、定理的红、例的绿、
+% 习题的品红都拉开距离，扫一眼就能分出盒子类型。
+\newtcolorbox{answer}{
+	base_thmstyle,
+	title={回答},
+	coltitle=mainteal,
+	accent north=mainteal!40,
+	colback=mainteal!6!white
+}
+
+% -- 4.6.3 解答：灰色细线，题后即答（习题专用） --
+% 用法：\begin{exercise}{...}{...} 题目 \end{exercise}
+%      紧接 \begin{solution} 解答内容 \end{solution}
+% 无编号、白底、细顶线，视觉轻于定理环境；before skip 较小使其紧贴题目。
+\newtcolorbox{solution}{
+	base_thmstyle,
+	title={解答},
+	coltitle=maingray,
+	accent north=maingray!30,
+	colback=white,
+	before skip=0.6em,
+	after skip=1.5em
+}
+
+% -- 4.6.4 分析：带编号（与定理环境共用计数器） --
+\newtcbtheorem[use counter from=definition]{sketch}{分析}{
+base_thmstyle, label type=sketch, colback=mainpurple!5!white, accent north=mainpurple!70, coltitle=mainpurple }{}
+
+% -- 4.6.5 提示：正文可自然换行、分段和跨页 --
+\newtcolorbox{hint}[1][提示]{
+	base_thmstyle,
+	title={#1},
+	coltitle=mainbrown,
+	colback=mainyellow!10!white,
+	accent west=mainyellow,
+	left=8pt,
+	top=5pt
+}
+
+% -- 4.6.6 代码：可换行、可跨页的代码块；可选参数作为标题 --
+% 用法：\begin{code}[Python 示例] ... \end{code}
+\newtcblisting{code}[1][]{
+	enhanced, breakable, listing only,
+	sharp corners, boxrule=0pt, frame hidden,
+	colback=maingray!6!white,
+	accent west=maingray,
+	title={\ifstrempty{#1}{代码}{代码：#1}},
+	fonttitle=\bfseries\sffamily,
+	coltitle=maingray,
+	left=8pt, right=5pt, top=5pt, bottom=5pt,
+	before skip=1.5em, after skip=1.5em,
+	listing options={
+		basicstyle=\ttfamily\small,
+		breaklines=true,
+		columns=fullflexible,
+		keepspaces=true,
+		showstringspaces=false
+	}
+}

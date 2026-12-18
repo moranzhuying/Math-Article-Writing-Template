@@ -1,0 +1,143 @@
+% layout.tex — 页面布局、字体、基础宏包、章节标题与页眉页脚（原模块 I–III）
+% 由 main.tex 在 \makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+
+% ================================================================
+% [模块 I] 页面与基础设置
+% ================================================================
+
+% -------- 1.1 页面布局 (geometry) --------
+% A4 纸张，左右 1.5cm、上下 2cm 边距，单倍行距。
+\RequirePackage{geometry}
+\geometry{a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm}
+\linespread{1}
+
+% -------- 1.2 英文字体 (fontspec) --------
+% 英文正文字体：默认 Latin Modern（Computer Modern 系，等号无衬线，
+% \implies 等长双线箭头渲染为标准几何风格）。
+% 中文由 ctexart 自动处理；数学字体由 amsmath/amssymb 提供，此处不改动。
+
+% -------- 1.3 基础宏包 --------
+\RequirePackage{color}     % 颜色支持（\color、\colorbox 等）
+\RequirePackage{bm}        % 粗体数学符号（\bm）
+
+% -------- 1.4 编号与目录深度 --------
+% article 类三级结构：section(1) -> subsection(2) -> subsubsection(3)。
+% 默认 secnumdepth/tocdepth 可能不含 subsubsection，这里显式设为 3，
+% 使第三级小节带编号并出现在目录中。
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ================================================================
+% [模块 II] 宏包加载
+% ================================================================
+
+% -------- 2.1 数学核心宏包 --------
+\RequirePackage{amsmath, amsfonts, amssymb, amsthm}
+\RequirePackage{mathrsfs, stmaryrd, mathtools}
+% stmaryrd 没有粗体字库：不声明的话，\bm{} / \mathbf 落到 stmry 家族时会报
+% Font shape `U/stmry/b/n' undefined，\mathscr 一类的粗体随后悄悄退回常规字形。
+% 让粗体数学版本直接复用常规字形（原先只在 LaTeX_Notes/Algebra 里本地声明，现收进模板）。
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+
+% -------- 2.2 绘图与交换图 --------
+\RequirePackage{tikz}
+\RequirePackage{tikz-cd}
+\RequirePackage{graphicx}
+
+% -------- 2.3 表格增强宏包 --------
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{booktabs}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+
+% -------- 2.4 行距与数据绘图 --------
+\RequirePackage{setspace}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% -------- 2.5 列表环境 (enumitem) --------
+\RequirePackage{enumerate}
+\RequirePackage{enumitem}
+\setlist[enumerate,1]{label=(\arabic*)}      % 一级编号：(1)(2)(3)
+\setlist[itemize,1]{label=$\diamond$}        % 一级：◆
+\setlist[itemize,2]{label=$\triangleright$}  % 二级：▷
+\setlist[itemize,3]{label=$\ast$}            % 三级：∗
+
+% -------- 2.6 直立字体族的上标间距（撇号与括号上标） --------
+% 背景：CM 的直立字体族（\mathbf 用的 cmbx、\mathsf、\mathrm、\mathbb、\mathscr）
+% 不带 italic correction，而数学斜体 cmmi 带。TeX 把上标排在「前字符宽度」之后，
+% 于是 \mathbf{f}^{\prime}、\mathbf{f}^{(1)} 的撇号与左括号都紧贴字母笔画；
+% 同样写法换斜体 $f^{\prime}$ 却留有空隙。
+% 修法：给直立字体命令包一层 —— 参数之后 \futurelet 前瞻，仅当下一个 token 是 ^
+% （上标起始）时插入 \uprightKern。斜体不经过这些命令，因此一字不动；
+% \prime 保持内核原样（\bm{\prime} 照旧可用）。
+% 调整：改 \uprightKern 的值即可（默认 1.5mu；10pt 上标阶约合 0.83pt）。
+% 分级方案下这个值只作用于撇号与左括号，字母/数字上标完全不补，不必再为兼顾两者妥协。
+% 斜体不经过这些命令，始终维持字体自带的 0.78pt。
+\newcommand{\uprightKern}{1.5mu}
+\let\yukina@caret=^
+\def\yukina@uprightpeek{\futurelet\yukina@peektok\yukina@uprighttest}
+\def\yukina@uprighttest{%
+  \ifx\yukina@peektok\yukina@caret
+    \expandafter\yukina@readsup
+  \fi}
+% 把上标内容整个读进来，按**首 token** 分级：
+%   以 \prime 或 ( 开头 → 插 kern；字母、数字、负号等 → 原样重建，不插。
+% 于是 \mathbf{f}^{\prime}、\mathbf{f}^{(1)} 的撇号与括号离开笔画，而
+% \mathbb{R}^{n}、\mathbf{A}^{-1}、\mathbf{f}^{2} 一个像素都不动。
+% 夹下标的情形（\mathbf{f}_{i}^{\prime}）无需处理：下标本身占据水平宽度，
+% 上标起点已在下标之后，撇号本来就不贴 f（实测间距 3.33pt）。
+\def\yukina@readsup^#1{\yukina@sift#1\yukina@siftend^{#1}}
+\def\yukina@sift{\futurelet\yukina@sifttok\yukina@sift@a}
+\def\yukina@sift@a{%
+  \ifx\yukina@sifttok\prime
+    \mkern\uprightKern
+  \else
+    \ifx\yukina@sifttok(
+      \mkern\uprightKern
+    \fi
+  \fi
+  \yukina@eatall}
+\def\yukina@eatall#1\yukina@siftend{}
+% 不能直接 \renewcommand 这些命令：LaTeX 的 math alphabet 命令体按**名字引用自身**，
+% 覆盖后报「Math alphabet identifier \mathbf is undefined in math version normal」，
+% 且字形会退成数学斜体（实测）。故另声明独立 alphabet，字体参数照原样取。
+% 实测（本机 ctexbook + XeLaTeX）：\mathbf=TU/lmr/b/n、\mathsf=TU/lmss/m/n、
+% \mathrm=TU/lmr/m/n、\mathbb=U/msb/m/n、\mathscr=U/rsfs/m/n。
+\DeclareMathAlphabet{\yukina@uprightbf}{\encodingdefault}{\rmdefault}{\bfdefault}{n}
+\DeclareMathAlphabet{\yukina@uprightsf}{\encodingdefault}{\sfdefault}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightrm}{\encodingdefault}{\rmdefault}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightbb}{U}{msb}{m}{n}
+\DeclareMathAlphabet{\yukina@uprightscr}{U}{rsfs}{m}{n}
+\protected\def\mathbf#1{\yukina@uprightbf{#1}\yukina@uprightpeek}
+\protected\def\mathsf#1{\yukina@uprightsf{#1}\yukina@uprightpeek}
+\protected\def\mathrm#1{\yukina@uprightrm{#1}\yukina@uprightpeek}
+\protected\def\mathbb#1{\yukina@uprightbb{#1}\yukina@uprightpeek}
+\protected\def\mathscr#1{\yukina@uprightscr{#1}\yukina@uprightpeek}
+
+% ================================================================
+% [模块 III] 章节标题与页眉页脚
+% ================================================================
+
+% -------- 3.1 Section / Subsection / Subsubsection 标题 (titlesec) --------
+% article 类无 chapter，最高层级为 section。三级标题统一用 titlesec 定制：
+% section 用 \Large、subsection 用 \large、subsubsection 用 \normalsize，
+% 均加粗、左对齐，使层级清晰。
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{*3.5}{*1.5}
+\titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{\thesubsection}{1em}{}
+\titlespacing{\subsection}{0pt}{*3.25}{*1.25}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsubsection}{1em}{}
+\titlespacing{\subsubsection}{0pt}{*3.25}{*1.25}
+
+% -------- 3.2 页眉页脚 (fancyhdr) --------
+% 页面风格：页码居中于页脚底部，无页眉横线。
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}                       % 清除所有默认设置
+\fancyfoot[C]{\thepage}          % 页码置于底部中间
+\renewcommand{\headrulewidth}{0pt}  % 去掉页眉横线

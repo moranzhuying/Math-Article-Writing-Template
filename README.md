@@ -7,11 +7,11 @@
 ```
 .
 ├── main.tex              # 主文件：汇总前言、正文各节与后记
-├── structure.sty         # 核心样式：页面布局、定理环境、符号库、引用
+├── preamble/             # 样式组件：layout / environments / references / macros / toc
 ├── quiver.sty            # 交换图支持（q.uiver.app 导出，封装 tikz-cd）
 ├── commit.py             # 一键提交脚本（Python，Windows 可直接运行）
 ├── commit.sh             # 一键提交脚本（Bash 版，兼容）
-├── update_cwl.py         # 从 structure.sty 自动生成 TeXStudio 补全（可选）
+├── update_cwl.py         # 从 preamble/macros.tex 自动生成 TeXStudio 补全（可选）
 ├── Content/                  # 内容目录
 │   ├── Preface/              # 前言：全书结构、更新记录、记号说明
 │   ├── 01_Test_Section/      # 正文测试节（三级嵌套示例）
@@ -67,7 +67,7 @@
 
 正文按 section、subsection、subsubsection 三级嵌套，每层目录用 `index.tex` 汇总，逐级 `\input`。每节附带 `intro.tex`（本节导引）、`Summary/`（本节小结），每小节带 `intro.tex`（本小节导引）、`Summary/`（本小节小结）以及可选的节内附录 `Appendix_Name/`，将文档拆分为小文件，便于维护与复用。
 
-**导引与小结分处两端**：导引放在本层最前，小结放在本层最后。`Summary/` 目录只放小结内容，不放 `intro.tex`。导引用纯星号标题、不进目录（本节导引 `\subsection*{本节导引}`，本小节导引 `\subsubsection*{本小节导引}`）；小结不占编号但进目录，用 `\unnumberedsection{<级别>}{<标题>}`（`structure.sty` 模块 VIII），例如 `\unnumberedsection{subsection}{本节小结}`。
+**导引与小结分处两端**：导引放在本层最前，小结放在本层最后。`Summary/` 目录只放小结内容，不放 `intro.tex`。导引用纯星号标题、不进目录（本节导引 `\subsection*{本节导引}`，本小节导引 `\subsubsection*{本小节导引}`）；小结不占编号但进目录，用 `\unnumberedsection{<级别>}{<标题>}`（`preamble/toc.tex` 模块 VIII），例如 `\unnumberedsection{subsection}{本节小结}`。
 
 > ctexbook 版的章、节、小节在此分别对应节、小节、段（subsubsection）。定理与习题仍按节编号，如「1.1」。
 
@@ -132,7 +132,7 @@ bash commit.sh "提交说明"      # Bash 版（兼容）
 
 #### `update_cwl.py` — TeXStudio 补全同步（可选）
 
-从 `structure.sty` 的数学符号库（[模块 VI]）自动提取 `\newcommand` / `\renewcommand`，生成 TeXStudio 的 `custom.cwl` 补全条目。修改符号库后运行一次即可，TeXStudio 重启后生效。
+从 `preamble/macros.tex` 的数学符号库（[模块 VI]）自动提取 `\newcommand` / `\renewcommand`，生成 TeXStudio 的 `custom.cwl` 补全条目。修改符号库后运行一次即可，TeXStudio 重启后生效。
 
 ```bash
 python update_cwl.py                      # 写入默认路径
@@ -142,5 +142,5 @@ python update_cwl.py "自定义路径.cwl"     # 指定输出路径
 ## 边界
 
 - 只管文章、讲义、短文等单篇文档；不设独立习题集，不承担书籍体量与术语表。
-- 本目录的 `structure.sty` 与 `Template/Math-Note` 不是同一份，跨模板不直接覆盖。
+- 本目录的 `preamble/` 与 `Template/Math-Note` 不是同一组，跨模板不直接覆盖。
 - 依赖 TeX Live（XeLaTeX）；本模板的 `commit.py` 是独立工具，与笔记仓库的 `commit.py` 不同源。

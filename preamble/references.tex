@@ -1,0 +1,170 @@
+% references.tex — 超链接与 cleveref 引用名（原模块 V）
+% 由 main.tex 在 \makeatletter ... \makeatother 之间 \input 载入（须 XeLaTeX）。
+
+% ================================================================
+% [模块 V] 引用与超链接 (hyperref + cleveref)
+% ================================================================
+
+% -------- 5.1 hyperref 设置 --------
+\RequirePackage{hyperref}
+% PDF 书签（侧边栏）显示章节编号：\numberline 在书签里展开为「编号+空格」
+\pdfstringdefDisableCommands{%
+  \def\numberline#1{#1~}%
+}
+\hypersetup{
+	colorlinks=true,         % 开启链接颜色
+	linkcolor=mainblue,      % 内部链接颜色（目录、公式引用等）
+	citecolor=mainblue,      % 文献引用颜色
+	filecolor=magenta,       % 文件链接颜色
+	urlcolor=mainblue,       % 外部网址颜色
+}
+\renewcommand{\figureautorefname}{图}
+\renewcommand{\tableautorefname}{表}
+
+% -------- 5.2 定理环境引用名称 --------
+% tcolorbox 定理环境的 \autoref 名称（与盒子视觉样式无关）。
+% 所有这类环境共用 mathcount 计数器，hyperref 实际查询的是该计数器名。
+\providecommand{\mathcountautorefname}{定理}
+\providecommand{\definitionautorefname}{定义}
+\providecommand{\axiomautorefname}{公理}
+\providecommand{\hypothesisautorefname}{假设}
+\providecommand{\theoremautorefname}{定理}
+\providecommand{\lemmaautorefname}{引理}
+\providecommand{\propositionautorefname}{命题}
+\providecommand{\corollaryautorefname}{推论}
+\providecommand{\metatheoremautorefname}{元定理}
+\providecommand{\criteriaautorefname}{准则}
+\providecommand{\problemautorefname}{问题}
+\providecommand{\exerciseautorefname}{习题}
+\providecommand{\exampleautorefname}{例}
+\providecommand{\remarkautorefname}{注记}
+\providecommand{\sketchautorefname}{分析}
+\providecommand{\algorithmautorefname}{算法}
+\providecommand{\conventionautorefname}{约定}
+\providecommand{\alarmautorefname}{警示}
+\providecommand{\commentautorefname}{评注}
+\providecommand{\recallautorefname}{回顾}
+\providecommand{\notationautorefname}{记号}
+
+% -------- 5.3 cleveref 智能引用 --------
+% nameinlink：链接包含引用名（如「定理 1.1」整体可点击）。
+\RequirePackage[nameinlink]{cleveref}
+
+% -- 5.3.1 英文引用名（备用） --
+\crefname{definition}{Definition}{Definitions}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{problem}{Problem}{Problems}
+\crefname{exercise}{Exercise}{Exercises}
+\crefname{algorithm}{Algorithm}{Algorithms}
+\crefname{convention}{Convention}{Conventions}
+\crefname{alarm}{Alarm}{Alarms}
+\crefname{comment}{Comment}{Comments}
+\crefname{recall}{Recall}{Recalls}
+\crefname{notation}{Notation}{Notations}
+
+% -- 5.3.2 中文引用名（默认使用） --
+% tcolorbox 环境共用 mathcount 计数器，其类型信息由 cleveref 写入
+% @cref 标签。令 \autoref 复用 cleveref，确保每种环境显示自己的名称。
+\crefname{definition}{定义}{定义}
+\crefname{axiom}{公理}{公理}
+\crefname{hypothesis}{假设}{假设}
+\crefname{theorem}{定理}{定理}
+\crefname{lemma}{引理}{引理}
+\crefname{proposition}{命题}{命题}
+\crefname{corollary}{推论}{推论}
+\crefname{metatheorem}{元定理}{元定理}
+\crefname{criteria}{准则}{准则}
+\crefname{problem}{问题}{问题}
+\crefname{exercise}{习题}{习题}
+\crefname{example}{例}{例}
+\crefname{remark}{注记}{注记}
+\crefname{sketch}{分析}{分析}
+\crefname{algorithm}{算法}{算法}
+\crefname{convention}{约定}{约定}
+\crefname{alarm}{警示}{警示}
+\crefname{comment}{评注}{评注}
+\crefname{recall}{回顾}{回顾}
+\crefname{notation}{记号}{记号}
+
+% 与上表同名的首字母大写形式（\Cref）；缺了这段 \Cref 会退回英文名
+\Crefname{definition}{定义}{定义}
+\Crefname{axiom}{公理}{公理}
+\Crefname{hypothesis}{假设}{假设}
+\Crefname{theorem}{定理}{定理}
+\Crefname{lemma}{引理}{引理}
+\Crefname{proposition}{命题}{命题}
+\Crefname{corollary}{推论}{推论}
+\Crefname{metatheorem}{元定理}{元定理}
+\Crefname{criteria}{准则}{准则}
+\Crefname{problem}{问题}{问题}
+\Crefname{exercise}{习题}{习题}
+\Crefname{example}{例}{例}
+\Crefname{remark}{注记}{注记}
+\Crefname{sketch}{分析}{分析}
+\Crefname{algorithm}{算法}{算法}
+\Crefname{convention}{约定}{约定}
+\Crefname{alarm}{警示}{警示}
+\Crefname{comment}{评注}{评注}
+\Crefname{recall}{回顾}{回顾}
+\Crefname{notation}{记号}{记号}
+
+% -- 5.3.2c 结构层级（节 / 目 / 款）的引用名 --
+% cleveref 只给这些层级内置英文名，中文笔记里 \cref{sec} 会印出「section 1」。
+% 补齐后与正文口径一致：节在正文渲染为「§n」，但引用写成「节 §7」比裸「§7」更清楚，
+% 故名称仍取「节」；目（subsection）对应 Bourbaki 的 no.，款为再下一级。
+% 本模板是 ctexart，无 part/chapter，故只列节及以下三级。
+\crefname{section}{节}{节}
+\crefname{subsection}{目}{目}
+\crefname{subsubsection}{款}{款}
+\Crefname{section}{节}{节}
+\Crefname{subsection}{目}{目}
+\Crefname{subsubsection}{款}{款}
+
+% -- 5.3.3 图、表、公式的中文引用名与标题名 --
+% （ctexart scheme=plain 下默认是英文 Figure/Table，这里统一为中文）
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\crefname{equation}{公式}{公式}
+\Crefname{figure}{图}{图}
+\Crefname{table}{表}{表}
+\Crefname{equation}{公式}{公式}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\autoref}[1]{\cref{#1}}
+
+% -------- 5.3.4 修补 ctex 与 cleveref 的标签前缀冲突 --------
+% 症状：带 \label 的节/目，第二遍编译报 `Extra \endcsname`，且 .aux 里
+%   \newlabel{<label>@cref}{{[section][1][]1thesection\endcsname }...}
+%   混入「the<级别>\endcsname」，\cref 结果因此不可靠。
+% 根因：ctex 把 \p@<级别> 定义成**接受一个参数**、展开为 \CTEX@the<级别> 的宏
+%   （见 ctex-heading-*.def 的 \CTEX@setcurrentlabel@n）。cleveref 沿用内核写法
+%   \csname p@<级别>\endcsname\csname the<级别>\endcsname，于是前缀宏把紧跟的
+%   \csname 当成参数吃掉，剩下「the<级别>\endcsname」落进标签数据。
+% 修法：把各级前缀宏置空。编号由同一构造里的 \csname the<级别>\endcsname 提供，
+%   \@currentlabel 与 \ref 的显示不变（ctex 另走 \CTEX@setcurrentlabel@n 路径）。
+% 注意：本模板是 ctexart，无 chapter/part，故只处理 section 及以下各级。
+% ⚠️ 不要在这里加 \makeatletter/\makeatother：本文件是 .sty，读入时 @ 已是字母
+%   （catcode 11），\makeatother 会把它复位成 12，令本段之后所有 \@starttoc / \yukina@…
+%   等控制序列解析错位（实测报 `Missing \begin{document}`、`Command \yukina already defined`）。
+\newcommand{\yukina@clear@ctexprefix}[1]{%
+    \@ifundefined{CTEX@the#1}{}{\expandafter\let\csname p@#1\endcsname\@empty}}
+\yukina@clear@ctexprefix{section}
+\yukina@clear@ctexprefix{subsection}
+\yukina@clear@ctexprefix{subsubsection}
+\yukina@clear@ctexprefix{paragraph}
+\yukina@clear@ctexprefix{subparagraph}
+
+% -------- 5.4 多标签引用连接词 --------
+% 默认英文 and，改为中文「和」；连续编号范围用「到」。
+% 注意：cleveref 的连接词命令延迟初始化，须放在 \AtBeginDocument 中重定义；
+% 同类型标签之间用 conjunction，不同类型标签组之间用 groupconjunction，两套都要改。
+\AtBeginDocument{
+    \renewcommand{\crefpairconjunction}{和}
+    \renewcommand{\crefmiddleconjunction}{,}
+    \renewcommand{\creflastconjunction}{和}
+    \renewcommand{\crefrangeconjunction}{到}
+    \renewcommand{\crefpairgroupconjunction}{和}
+    \renewcommand{\crefmiddlegroupconjunction}{,}
+    \renewcommand{\creflastgroupconjunction}{和}
+}

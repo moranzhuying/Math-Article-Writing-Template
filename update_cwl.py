@@ -24,7 +24,7 @@ import pathlib
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 
 # 符号来源：默认取脚本同目录的 structure.sty（自包含，不依赖本机路径）
-STRUCTURE = SCRIPT_DIR / "structure.sty"
+STRUCTURE = SCRIPT_DIR / "preamble" / "macros.tex"
 
 # TeXStudio 补全文件位置：按 %APPDATA% 推导，避免写死本机用户名
 _APPDATA = os.environ.get("APPDATA") or (pathlib.Path.home() / "AppData" / "Roaming")
