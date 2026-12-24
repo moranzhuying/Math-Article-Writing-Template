@@ -1,6 +1,6 @@
 # Math-Article-Writing-Template
 
-一个面向数学文章与短文写作的 LaTeX 模板，基于 `ctexart` 构建，内置统一的定理环境体系、数学符号库与交换图支持。它是 [Math-Note-Template](https://github.com/moranzhuying/Math-Note-Template)（`ctexbook` 版）的 article 简化版：面向单篇文章、讲义、短文等较短文档，不设独立习题集，但保留习题/解答环境供正文内嵌使用。
+一个面向数学文章与短文写作的 LaTeX 模板，基于 `ctexart` 构建，内置统一的定理环境体系、数学符号库与交换图支持。它是 [Math-Note-Template](https://github.com/Work/moranzhuying/Math-Note-Template)（`ctexbook` 版）的 article 简化版：面向单篇文章、讲义、短文等较短文档，不设独立习题集，但保留习题/解答环境供正文内嵌使用。
 
 ## 目录结构
 
@@ -142,5 +142,5 @@ python update_cwl.py "自定义路径.cwl"     # 指定输出路径
 ## 边界
 
 - 只管文章、讲义、短文等单篇文档；不设独立习题集，不承担书籍体量与术语表。
-- 本目录的 `preamble/` 与 `Template/Math-Note` 不是同一组，跨模板不直接覆盖。
+- 本目录的 `preamble/` 与 `Learning/LaTeXTemplate/Math-Note` 不是同一组，跨模板不直接覆盖。
 - 依赖 TeX Live（XeLaTeX）；本模板的 `commit.py` 是独立工具，与笔记仓库的 `commit.py` 不同源。
