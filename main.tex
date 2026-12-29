@@ -1,29 +1,19 @@
 \documentclass[10pt,a4paper,oneside,scheme=plain]{ctexart}
 
-\makeatletter
-\input{./preamble/layout}
-\input{./preamble/environments}
-\input{./preamble/references}
-\input{./preamble/macros}
-\input{./preamble/toc}
-\makeatother
-\usepackage{quiver}
-
-
-
-\author{Yukina}
-\title{一个简单的\TeX 文章模板}
-\date{\today}
+\input{./config/options}
+\input{./preamble/article-setup}
+\input{./config/metadata}
 
 \begin{document}
 
 \maketitle
-\tableofcontents
-\input{./Content/Preface/index}
-
-\input{./Content/01_Test_Section/index}
-\input{./Content/02_Test_Section/index}
-
-\input{./Content/Appendix/index}
+\ifArticleAbstract
+    \input{./Content/abstract}
+\fi
+\ifArticleContents
+    \tableofcontents
+\fi
+\input{./Content/index}
+\PrintArticleBibliography
 
 \end{document}

@@ -1,0 +1,41 @@
+% 本组件只由 article-setup 加载。references.tex 负责交叉引用。
+\RequirePackage{etoolbox}
+\newcommand{\PrintArticleBibliography}{}
+
+\ifdefstring{\ArticleBibliographyMode}{none}{}{%
+    \RequirePackage{needspace}%
+    % titlesec 下的星号标题不会刷新 hyperref 锚点。先留出标题与首条文献的空间，
+    % 再把目录锚点放到标题之前，保证落点与标题位于同一页。
+    \newcommand{\article@bibliographytoc}[1]{%
+        \par
+        \Needspace{5\baselineskip}%
+        \phantomsection
+        \addcontentsline{toc}{section}{#1}%
+    }%
+    \ifdefstring{\ArticleBibliographyMode}{manual}{%
+        \renewcommand{\PrintArticleBibliography}{%
+            \begingroup
+            \renewcommand{\refname}{\ArticleBibliographyTitle}%
+            \article@bibliographytoc{\ArticleBibliographyTitle}%
+            \begin{thebibliography}{99}
+                \input{\ArticleManualBibliographyFile}%
+            \end{thebibliography}
+            \endgroup
+        }%
+    }{%
+        \ifdefstring{\ArticleBibliographyMode}{biber}{%
+            \RequirePackage[backend=biber,style=numeric,sorting=none]{biblatex}%
+            \addbibresource{\ArticleBibliographyFile}%
+            \defbibheading{articlebibintoc}[\ArticleBibliographyTitle]{%
+                \article@bibliographytoc{#1}%
+                \section*{#1}%
+            }%
+            \renewcommand{\PrintArticleBibliography}{%
+                \printbibliography[heading=articlebibintoc]%
+            }%
+        }{%
+            \PackageError{math-article}{Unknown bibliography mode: \ArticleBibliographyMode}%
+                {Choose none, manual, or biber in config/options.tex.}%
+        }%
+    }%
+}

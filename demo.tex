@@ -1,0 +1,22 @@
+\documentclass[10pt,a4paper,oneside,scheme=plain]{ctexart}
+
+% 演示沿用附录中的手写参考文献，独立于主入口的配置。
+\newcommand{\ArticleBibliographyMode}{none}
+\input{./preamble/article-setup}
+
+\author{Yukina}
+\title{一个简单的\TeX 文章模板}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\input{./Content/Preface/index}
+
+\input{./Content/01_Test_Section/index}
+\input{./Content/02_Test_Section/index}
+
+\input{./Content/Appendix/index}
+
+\end{document}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
-update_cwl.py — 从 preamble/macros.tex 自动提取数学符号，更新 TeXStudio 补全文件 custom.cwl
+update_cwl.py — 从 preamble/macros.tex 自动提取数学符号，更新 TeXStudio
+补全文件 custom.cwl
 
 用法：
     python update_cwl.py [输出路径]
@@ -9,13 +9,18 @@ update_cwl.py — 从 preamble/macros.tex 自动提取数学符号，更新 TeXS
 默认输出：%APPDATA%\\texstudio\\completion\\user\\custom.cwl
 逻辑：
     1. 只解析 preamble/macros.tex 的 [模块 VI]（数学符号定义库）部分；
-    2. 提取其中所有 \\newcommand / \\renewcommand 的命令名（及行尾注释）；
-    3. 生成 `\\NAME#m` 形式的补全条目（#m 为 TeXStudio 的说明文本，附注释）；
-    4. 替换 custom.cwl 中的自动生成段（从 `# Algebra symbols.` 或自动生成标记起），
+    2. 提取其中所有 \\newcommand / \\renewcommand
+       的命令名（及行尾注释）；
+    3. 生成 `\\NAME#m` 形式的补全条目（#m 为 TeXStudio 的说明文本，
+       附注释）；
+    4. 替换 custom.cwl 中的自动生成段（从 `# Algebra symbols.`
+       或自动生成标记起），
        文件其余部分（#include、\\ref、定理环境等）原样保留。
 
-改动 preamble/macros.tex 的符号后，运行本脚本即可同步；TeXStudio 重启后生效。
+改动 preamble/macros.tex 的符号后，运行本脚本即可同步；TeXStudio
+重启后生效。
 """
+
 import os
 import re
 import sys
@@ -23,12 +28,15 @@ import pathlib
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 
-# 符号来源：默认取脚本同目录的 preamble/macros.tex（自包含，不依赖本机路径）
+# 符号来源：默认取脚本同目录的 preamble/macros.tex（自包含，
+# 不依赖本机路径）
 STRUCTURE = SCRIPT_DIR / "preamble" / "macros.tex"
 
 # TeXStudio 补全文件位置：按 %APPDATA% 推导，避免写死本机用户名
 _APPDATA = os.environ.get("APPDATA") or (pathlib.Path.home() / "AppData" / "Roaming")
-DEFAULT_CWL = pathlib.Path(_APPDATA) / "texstudio" / "completion" / "user" / "custom.cwl"
+DEFAULT_CWL = (
+    pathlib.Path(_APPDATA) / "texstudio" / "completion" / "user" / "custom.cwl"
+)
 
 # 只匹配 \newcommand 与 \renewcommand，命令名由字母组成（含 @）
 CMD_RE = re.compile(r"\\(?:re)?newcommand\{\\([A-Za-z@]+)\}")
@@ -36,7 +44,9 @@ CMD_RE = re.compile(r"\\(?:re)?newcommand\{\\([A-Za-z@]+)\}")
 COMMENT_RE = re.compile(r"%\s*(.+?)\s*$")
 
 # 自动生成段的起止标记
-AUTO_MARKER = "# ============ 自动生成段：structure.sty 数学符号 (update_cwl.py) ============"
+AUTO_MARKER = (
+    "# ============ 自动生成段：structure.sty 数学符号 (update_cwl.py) ============"
+)
 OLD_MARKER = "# Algebra symbols."
 
 

@@ -1,0 +1,19 @@
+\documentclass[10pt,a4paper,oneside,scheme=plain]{ctexart}
+\newcommand{\ArticleBibliographyMode}{none}
+\input{preamble/article-setup}
+
+\title{公式引用示例}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\section{平方和}
+\begin{equation}
+  (x+y)^2=x^2+2xy+y^2 .
+  \label{eq:square-sum}
+\end{equation}
+令 \(y=-x\)，可在 \eqref{eq:square-sum} 中核对两边均为零。
+\PrintArticleBibliography
+\end{document}

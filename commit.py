@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 commit.py — 一键提交脚本（Python 版，Windows 可直接运行）
 用法：python commit.py "提交说明"（不写说明则默认"更新文章"）
 功能：检查改动 → git add -A → git commit → git push，无改动时自动跳过。
 说明：与 commit.sh 行为一致；推送走 SSH（GitHub 443 端口已配置）。
 """
+
 import os
 import subprocess
 import sys
@@ -23,7 +23,10 @@ def main():
     # 检查是否有未提交的改动
     result = subprocess.run(
         ["git", "status", "--porcelain"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if not result.stdout.strip():
         print("没有改动，无需提交。")

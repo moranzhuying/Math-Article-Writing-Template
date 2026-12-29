@@ -1,0 +1,14 @@
+% 文章主入口和演示入口共用的加载顺序。
+\makeatletter
+\input{./preamble/layout}
+\input{./preamble/environments}
+\input{./preamble/bibliography}
+\input{./preamble/references}
+\input{./preamble/macros}
+\input{./preamble/toc}
+\makeatother
+\usepackage{quiver}
+
+\newcommand{\ArticleKeywords}[2][关键词]{%
+    \par\smallskip\noindent\textbf{#1}\enspace#2\par
+}

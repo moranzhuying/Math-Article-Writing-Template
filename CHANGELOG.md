@@ -2,6 +2,21 @@
 
 本文件记录对本项目有意义的变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。
 
+## [2026-12-25]
+
+### 新增
+
+- 增加可选摘要、关键词、目录、手写文献和 Biber 文献库，以及三份独立示例。
+
+### 变更
+
+- 新文章从 `main.tex` 和 `Content/index.tex` 开始。原有两节示范与附录由 `demo.tex` 加载。
+- 分开说明文章写作、参考文献和维护验证，补充文献目录链接检查。
+
+### 修复
+
+- 校正笔记模板链接，明确文章入口默认关闭目录和摘要。
+
 ## 历史记录
 
 以下为旧体例原文，仅将标题降一级归档，内容未改写。

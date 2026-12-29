@@ -11,6 +11,8 @@
 *.synctex(busy)
 *.bbl
 *.blg
+*.bcf
+*.run.xml
 *.dvi
 *.xdv
 *.listing
