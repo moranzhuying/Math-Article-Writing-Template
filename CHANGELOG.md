@@ -1,4 +1,4 @@
-# 更新日志 (ChangeLog)
+# Math-Article-Writing · 更新日志
 
 本文件记录对本项目有意义的变更。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。
 
@@ -77,7 +77,6 @@
 * **README 结构说明**
     * 目录树与「导引与小结分处两端」一段改为新结构，指明统一调用 `\unnumberedsection`。
 
-
 ### 2026-10-17 更新概览
 
 按四套模板的联合排版审查结论修复缺陷，并落实排版政策。
@@ -116,7 +115,6 @@
     * 重定义字符 `'` 与 `\prime`，在撇号前插入 `\primeKern`（默认 1mu），使 `\mathbf{f}'` 这类
       直立字体族的撇号间距与斜体一致；上下标中按字号自动缩小。
 
-
 ### 2026-10-10 更新概览
 
 统一文档命名：更新日志由 `ChangeLog.md` 改名为 `CHANGELOG.md`，`README.md` 内的引用同步。
@@ -141,7 +139,6 @@
 * **`README.md`**
     * 定理环境清单改用**英文环境名**（`definition`、`axiom` …），与环境实际名称一致。
     * 在「定理环境体系」「智能引用」「交换图支持」三节补入面向外部素材改写的要点：环境类型服从论证角色、假设与结论的区分不遗落、并列显示公式合并进 `align` 系环境、有序列举一律用 `enumerate`、箭头—节点型数学图用 `tikz-cd` 重排、标签唯一且引用不硬编码编号。
-
 
 ### 2026-09-02 更新概览
 
